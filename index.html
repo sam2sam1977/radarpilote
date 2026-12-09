@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Radar concurrents Taloche</title>
+<meta name="claude:search" content="Outil interne pour commerciaux qui compare le logiciel de devis Taloche à 26 logiciels de devis et facturation concurrents. On tape le nom d'un concurrent ou une question comme « Obat fait la signature ? » et la fiche s'affiche avec l'avantage Taloche, les forces, faiblesses et le détail des fonctionnalités. Fiches vertes et blanches, recherche en direct, battle card.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE: battle card de vendeur, direct, tutoiement, punchy
+   IDEA: une fiche « face-à-face » qu'on dégaine au téléphone, comme une carte de match
+   PICTURE: la barre de question géante et la réponse live, puis la carte verte « Avantage Taloche »
+   COLOUR and TYPE: vert Taloche dominant, blanc cassé, encre vert nuit, accent orange pour leurs points forts ; Space Grotesk + Inter
+   LAYOUT: bandeau vert plein écran avec la question, chips des 26 concurrents, fiche détaillée en dessous */
+:root{color-scheme:light dark;--bg:light-dark(#F4F8F2,#0D2016);--card:light-dark(#FFFFFF,#14301F);--ink:light-dark(#12301F,#E8F3EC);--soft:light-dark(#4A5A50,#A9C4B2);--line:light-dark(#D5E3D9,#24463A);--g:#1F9D55;--gd:light-dark(#157A41,#5FD394);--gs:light-dark(#DCF0E3,#18402A);--o:light-dark(#B35A0C,#F5A35A);--os:light-dark(#FCEBDA,#3A2814);--r:light-dark(#A33A2A,#F08A78);--rs:light-dark(#F9E1DC,#3B1F1A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #F5A35A;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#1F9D55;color:#F7FBF8}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.logo{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:22px}
+.logo span{opacity:.75;font-weight:500}
+.meta{font-size:14px;opacity:.85}
+.hero h1{font-size:clamp(32px,5vw,52px);max-width:900px}
+.hero p.lead{font-size:17px;margin:14px 0 24px;max-width:680px;color:#E3F5EA}
+.ask{display:flex;gap:10px;background:#F7FBF8;border-radius:18px;padding:8px;box-shadow:0 14px 40px rgba(6,40,20,.28)}
+.ask input{flex:1;border:0;background:transparent;font:500 clamp(17px,2.2vw,22px) Inter,Arial,sans-serif;color:#12301F;padding:12px 14px;min-height:52px}
+.ask input:focus{outline:none}
+.ask:focus-within{box-shadow:0 0 0 3px #F5A35A,0 14px 40px rgba(6,40,20,.28)}
+.ask button{border:0;border-radius:12px;background:#12301F;color:#F7FBF8;font-weight:600;padding:0 22px;min-height:52px}
+.sugg{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.sugg button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#F7FBF8;border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px}
+.answer{margin-top:20px;background:#12301F;border-radius:18px;padding:22px 26px;display:none}
+.answer.on{display:block;animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.answer .q{font-size:13px;color:#9FD7B5;margin-bottom:6px}
+.answer .a{font-family:'Space Grotesk',Arial,sans-serif;font-size:clamp(20px,2.6vw,28px);font-weight:700;line-height:1.2;color:#F7FBF8}
+.answer .n{margin-top:8px;color:#C9E7D4;font-size:15px}
+.answer .list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.answer .list button{border:0;border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px}
+</style>
+<header class="band hero">
+<div class="wrap">
+<div class="top"><div class="logo">Taloche <span>· radar concurrents</span></div><div class="meta">26 logiciels · mis à jour déc. 2026</div></div>
+<h1>Ton client a déjà un logiciel ? Tape son nom.</h1>
+<p class="lead">Ou pose ta question telle quelle : la réponse tombe en direct, avec l’argument à lui servir.</p>
+<form class="ask" id="askf" role="search">
+<input id="q" type="search" autocomplete="off" placeholder="« Obat fait la signature ? », « Qui fait le hors-ligne ? », « Abby »" aria-label="Nom d’un concurrent ou question">
+<button type="submit">Chercher</button>
+</form>
+<div class="sugg" id="sugg"></div>
+<div class="answer" id="ans" aria-live="polite"></div>
+</div>
+</header>
+
+<style>
+.pick{padding-bottom:0}
+.all summary{cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-weight:600;list-style:none}
+.all summary::-webkit-details-marker{display:none}
+.all summary::after{content:'▾';font-size:13px}
+.all[open] summary{margin-bottom:16px}
+.all[open] summary::after{content:'▴'}
+.fam{margin-bottom:18px}
+.fam h2{font-size:18px;margin-bottom:10px;color:var(--soft);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 14px;min-height:44px;font-weight:600;display:flex;align-items:center;gap:8px}
+.chip small{font-weight:400;color:var(--soft);font-size:13px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] small{color:inherit;opacity:.75}
+</style>
+<section class="band pick">
+<div class="wrap" id="pick"></div>
+</section>
+
+<style>
+.fiche{padding-top:12px}
+.fhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.fhead h2{font-size:clamp(36px,5vw,52px)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:14px;border-radius:999px;padding:5px 12px;background:var(--gs);color:var(--gd);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,auto);gap:4px 28px;font-size:14px;color:var(--soft)}
+.facts b{display:block;color:var(--ink);font-size:17px;white-space:nowrap}
+.win{background:#1F9D55;color:#F7FBF8;border-radius:22px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center;margin-bottom:18px}
+.win .k{font-size:14px;font-weight:600;color:#DFF5E7;margin-bottom:6px}
+.win h3{font-size:clamp(32px,4.5vw,48px)}
+.win p{margin:0;font-size:17px;color:#F1FAF4}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.box .k{font-size:14px;font-weight:600;margin-bottom:8px}
+.box p{margin:0;font-size:16px}
+.box.f .k{color:var(--o)}.box.w .k{color:var(--gd)}.box.s .k{color:var(--soft)}
+.box.s{background:var(--gs);border-color:transparent}
+.box.s p{font-weight:600}
+@media(max-width:820px){.win{grid-template-columns:1fr}.trio{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,auto)}}
+</style>
+<section class="band fiche" id="fiche" aria-live="polite"></section>
+
+<style>
+.feat h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
+.feat .sub{color:var(--soft);margin:0 0 16px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.score{margin-left:auto;font-size:15px;color:var(--soft)}
+.score b{color:var(--gd)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--soft);padding:12px 16px;border-bottom:2px solid var(--line)}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.fn{font-weight:600}
+td.fn small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+tr.plus td{background:light-dark(#F1FAF4,#123321)}
+tr.minus td{background:light-dark(#FFF7EF,#2A2116)}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.st.y{background:var(--gs);color:var(--gd)}.st.n{background:var(--rs);color:var(--r)}.st.o{background:var(--os);color:var(--o)}
+.st.s,.st.p,.st.v{background:light-dark(#E6EEF8,#1C2A3A);color:light-dark(#2B5C8F,#8DB8E6)}.st.u{background:light-dark(#EEF1EE,#22302A);color:var(--soft)}
+td.note{font-size:14px;color:var(--soft)}
+.verdict{font-size:13px;font-weight:600;color:var(--gd)}
+tr.minus .verdict{color:var(--o)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--soft)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:13px}.stack td:empty{display:none}.score{margin-left:0}}
+</style>
+<section class="band feat" id="feat"></section>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer p{margin:0 0 6px;max-width:900px}
+</style>
+<footer class="band"><div class="wrap">
+<p>Sources : sites des éditeurs, comparatifs et fiches avis en ligne (déc. 2026). Prix HT, à revérifier avant d’en faire un argument écrit.</p>
+<p>« Non vérifié » = on n’a pas trouvé l’info publiquement : demande au client ce qu’il utilise vraiment. Notoriété = estimation, à corriger avec le terrain.</p>
+</div></footer>
+
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const F=[
+['ia','Devis par IA','ia|intelligence|magic|auto','fait les devis par IA'],
+['voix','Devis à la voix ou par photo','voix|vocal|dict|photo|oral','fait les devis à la voix ou par photo'],
+['sign','Signature électronique des devis','sign','fait la signature électronique'],
+['fe','Facture électronique conforme','factur-x|facture electronique|facture électronique|e-facture|efacture|pdp|plateforme agre|reforme|réforme|conforme','est conforme à la facture électronique'],
+['pay','Paiement en ligne par le client','paiement|payer|cb|carte|encaiss','fait le paiement en ligne'],
+['acompte','Acomptes et situations de travaux','acompte|situation|avancement|retenue','gère les acomptes et situations'],
+['biblio','Bibliothèque de prix / ouvrages','biblio|ouvrage|prix fournisseur|batichiffrage|batiprix|base de prix|chiffrage','a une bibliothèque de prix'],
+['mobile','Appli mobile','mobile|appli|application|smartphone|téléphone|telephone|iphone|android','a une appli mobile'],
+['off','Mode hors-ligne','hors-ligne|hors ligne|offline|sans réseau|sans reseau|connexion','marche hors-ligne'],
+['plan','Planning et suivi de chantier','planning|suivi de chantier|gantt|rentabilit|chantier suivi','fait le planning et le suivi de chantier'],
+['ent','Contrats d’entretien','entretien|maintenance|contrat','gère les contrats d’entretien'],
+['rel','Relances d’impayés','relance|impay','fait les relances d’impayés'],
+['free','Version gratuite','gratuit|free|freemium|0 €|0€','a une version gratuite'],
+['eng','Sans engagement','engagement|résili|resili|sans engag','est sans engagement'],
+['ch','Apporte des chantiers / clients','chantiers|leads|clients apport|apporte|prospects|projets|demandes','apporte des chantiers'],
+['site','Site vitrine pour l’artisan','site|vitrine|internet|web','fait le site vitrine'],
+['urssaf','Déclaration Urssaf','urssaf|cotisation|déclaration|declaration','fait la déclaration Urssaf'],
+['serv','Services annexes (juridique, remises, subventions)','juridique|avocat|remise|avantage|subvention|aide','propose des services annexes']];
+const L={y:'Oui',n:'Non',o:'En option / payant',v:'Oui en V2',s:'Bientôt',p:'Partiel',u:'Non vérifié'};
+// Taloche (codes dans l'ordre de F)
+const T={codes:'y v y y y y y p v v s v y n y s v y',notes:{ia:'Magic Taloche',fe:'Factur-X, annotation conforme',pay:'Paiement Stripe',mobile:'Web app, pas d’appli native dédiée',ent:'Prévu T1 2027',free:'Offre Découverte',eng:'Essentiel et pack : 6 mois',ch:'Pack 99 € : projets de particuliers sur 3 départements',site:'Mention « très bientôt »',serv:'Dans le pack : aide juridique, Batiréduc/Loisiréduc, recherche de subventions'}};
+const C=[
+{id:'costructor',n:'Costructor',fam:'s',cible:'Artisans à PME, solos en gratuit',prix:'0 € · 15 € (12,50 € en annuel)',noto:'Moyenne, en hausse',win:'Chantiers livrés inclus',why:'Costructor t’aide à faire tes devis, Taloche t’apporte aussi les clients à qui les envoyer.',force:'Devis par IA, version gratuite à vie, facture électronique incluse, partenaire CAPEB.',faib:'Pas de mode hors-ligne, signature payante à l’acte, IA limitée en entrée de gamme.',say:'« Gardez un logiciel qui vous fait gagner du temps, mais prenez celui qui vous fait aussi gagner des chantiers. »',codes:'o y o y y y y y n y u y y y n p u n',notes:{ia:"2 devis IA/mois en Pro, 10 en Business",voix:"Prompt écrit ou dicté",sign:"0,90 € HT par signature",biblio:"Batiprix et 100+ catalogues fournisseurs",mobile:"App iOS/Android, jugée limitée par certains avis",fe:"Plateforme agréée intégrée, dès la version gratuite",site:"Page sur un sous-domaine Costructor, pas de vrai nom de domaine"}},
+{id:'obat',n:'Obat',fam:'s',cible:'Artisans et TPE du BTP',prix:'32 € micro · 49 € société (25–39 € engagé)',noto:'Forte',win:'Moitié moins cher',why:'Les fonctions clés d’Obat (IA, signature, facture électronique) pour deux fois moins cher, et des projets de particuliers en plus.',force:'Le plus installé chez les artisans : bibliothèque de prix, rentabilité chantier, appli native, accompagnement.',faib:'Cher pour un auto-entrepreneur, IA vocale en option, pas de hors-ligne.',say:'« Vous payez 49 € pour faire des devis. Pour 99 €, on vous donne le logiciel et les chantiers. »',codes:'o o y y y y y y n y u y n y p o y p',notes:{ia:'Devis vocaux IA en option',fe:'Via Iopole, plateforme agréée',biblio:'BatiChiffrage en option',ch:'Marketplace de chantiers en sous-traitance, pas des projets de particuliers inclus',site:'Offre Booster 95–129 € avec site et logo',serv:'Compte pro Obat',urssaf:'Déclaration facilitée'}},
+{id:'tolteck',n:'Tolteck',fam:'s',cible:'Artisans solos · groupe Saint-Gobain (Point.P)',prix:'25 € (19 € en annuel)',noto:'Moyenne',win:'Devis IA, chantiers',why:'Tolteck est simple, Taloche aussi, avec l’IA, la signature et le paiement en ligne en plus.',force:'Hors-ligne sur chantier, prise en main rapide, bibliothèque d’ouvrages, adossé à Saint-Gobain.',faib:'Peu d’évolutions depuis le rachat par Saint-Gobain : pas de version gratuite, ni paiement en ligne, ni relances d’impayés, ni suivi de chantier.',say:'« Votre client peut-il signer et payer en ligne avec Tolteck ? Avec Taloche, oui. »',codes:'u u u y n y y y y n u n n y n u u n',notes:{sign:"Infos contradictoires selon les comparatifs",pay:"Pas de paiement direct client selon les avis",rel:"Pas de relances d’impayés selon les avis",fe:"Réception via Pennylane"}},
+{id:'batappli',n:'Batappli',fam:'s',cible:'Artisans et petites équipes',prix:'dès 429 €/an (~36 €)',noto:'Moyenne',win:'Moins cher, chantiers',why:'Moins cher que Batappli Devis, sans installation, et avec des projets de chantier.',force:'BatiChiffrage et devis IA inclus, situations, planning, contrats d’entretien.',faib:'Vite cher avec plusieurs utilisateurs, mise en route moins immédiate.',say:'« Même usage, moitié prix, et on vous envoie des chantiers. »',codes:'y u y y y y y y u y y u n u n u u n',notes:{fe:'Via plateforme agréée partenaire',biblio:'Lot BatiChiffrage inclus'}},
+{id:'batichiffrage',n:'BatiChiffrage',fam:'s',cible:'Artisans et TPE qui chiffrent beaucoup',prix:'Sur devis',noto:'Moyenne',win:'Simple, sans paramétrage',why:'BatiChiffrage est une base de prix. Taloche est un outil complet prêt en quelques minutes.',force:'Bibliothèque de plus de 80 000 ouvrages détaillés, 30 ans d’existence.',faib:'Base de prix avant d’être un logiciel de facturation.',say:'« La base de prix, c’est bien. Encore faut-il des chantiers à chiffrer. »',codes:'u u u u u u y u u u u u n u n u u n',notes:{biblio:'80 000 ouvrages'}},
+{id:'sage',n:'Sage Batigest Connect',fam:'s',cible:'TPE et PME, jusqu’à 50 utilisateurs',prix:'dès 31 à 36 € (Essentials)',noto:'Forte',win:'Zéro formation nécessaire',why:'Sage est puissant mais lourd. Taloche se prend en main en quelques minutes, sans formation.',force:'Métrés, étude de prix, tarifs fournisseurs, partenariat CAPEB et FFB.',faib:'Outil lourd, pas d’appli native, pas de paiement en ligne selon les comparatifs.',say:'« Il vous faut une formation pour Sage ? Taloche, vous l’utilisez dès aujourd’hui. »',codes:'u u u y n y y p y y u u n u n u u n',notes:{fe:"Plateforme agréée Sage",biblio:"Plus de 6 M de références fabricants",mobile:"Pas d’appli native : apps partenaires (Alobees, Nuxidev)",off:"Via l’app partenaire Nuxidev",pay:"Absent selon les comparatifs"}},
+{id:'ebp',n:'EBP Bâtiment',fam:'s',cible:'TPE installées',prix:'Sur devis',noto:'Forte',win:'Simple, mobile, IA',why:'EBP est très complet. Taloche va droit à l’essentiel, avec l’IA et des chantiers.',force:'Grande profondeur fonctionnelle, déboursé sec, version locale ou SaaS.',faib:'Complexe pour un artisan seul.',say:'« Vous utilisez vraiment toutes les fonctions d’EBP ? »',codes:'u u y y u y o y u y u u n u n u u n',notes:{biblio:"Bibliothèques à acheter en supplément",fe:"Export Factur-X"}},
+{id:'extrabat',n:'Extrabat',fam:'s',cible:'Entreprises du bâtiment, fort en CVC et entretien',prix:'Sur devis',noto:'Moyenne',win:'Prêt en minutes',why:'Extrabat est un outil de gestion complet. Taloche démarre tout de suite et apporte des chantiers.',force:'CRM bâtiment, contrats d’entretien, appli terrain, hors-ligne.',faib:'Outil complet, donc long à prendre en main.',say:'« Les contrats d’entretien arrivent dans Taloche, avec les chantiers en plus. »',codes:'u u o y u y y y y y y u n u n u u n',notes:{sign:"En option, certifiée Docaposte",biblio:"Bases articles et catalogues fournisseurs",ent:"Point fort chez les chauffagistes et climaticiens"}},
+{id:'mediabat',n:'Mediabat',fam:'s',cible:'Artisans',prix:'27 € · 37 € · 67 €',noto:'Moyenne',win:'Moderne, IA, chantiers',why:'Mediabat est un acteur historique. Taloche apporte l’IA et des chantiers.',force:'Très complet : BatiChiffrage, situations, planning, appli mobile.',faib:'Support technique payant, interface austère, peu présent sur l’IA.',say:'« Votre logiciel fait-il vos devis à votre place ? »',codes:'u u u u u y y y u y u u n u n u u n',notes:{biblio:"BatiChiffrage inclus",acompte:"Situations, retenues de garantie, CEE"}},
+{id:'boby',n:'Boby (Cegid)',fam:'s',cible:'Artisans et TPE · start-up rachetée par Cegid en 2023',prix:'14,99 € · 29,99 € · 49,99 €',noto:'Faible (marque Cegid connue)',win:'Chantiers en plus',why:'Boby a l’IA vocale, Taloche aussi : la différence, ce sont les projets de chantier.',force:'Devis à la voix en une minute, situations, bibliothèques de prix, adossé à Cegid.',faib:'Marque récente, moins installée que les leaders.',say:'« Faire un devis à la voix, c’est bien. Avoir des clients à qui l’envoyer, c’est mieux. »',codes:'y y u u y y y u u y u u u u n u u n',notes:{voix:"Assistant vocal multilingue",acompte:"Factures d’avancement et de situation",biblio:"Bibliothèques de prix et d’ouvrages",pay:"Paiement clients et fournisseurs"}},
+{id:'synobat',n:'Synobat',fam:'s',cible:'Artisans solos',prix:'15 € (Solo)',noto:'Faible',win:'Chantiers en bonus',why:'Prix comparable, mais Taloche apporte en plus des chantiers.',force:'Interface paramétrée par métier.',faib:'Jeune, peu connu.',say:'« Pour quelques euros de plus, on vous apporte des chantiers. »',codes:'u u u y u y y y u u u u n u n u u n',notes:{biblio:"Bibliothèque par métier",acompte:"Factures de situation",mobile:"Synchro bureau et mobile"}},
+{id:'vulko',n:'Vulko',fam:'s',cible:'Artisans',prix:'19 € (Solo)',noto:'Faible',win:'Chantiers en plus',why:'L’IA, Taloche l’a aussi. Les chantiers, Vulko ne les a pas.',force:'Devis IA par la voix, le texte ou une photo en environ 5 minutes.',faib:'Récent, peu de recul, IA limitée à 5 devis/mois en Solo.',say:'« Faire un devis vite, c’est bien. En avoir à faire, c’est mieux. »',codes:'y y y y o u u y p o u u n y n u u n',notes:{ia:"5 devis IA/mois en Solo, 100 en PME",voix:"Voix, texte ou photo",pay:"Paiement en ligne dès l’offre PME",off:"Saisie manuelle hors-ligne, IA connectée",plan:"Planning des équipes dès l’offre PME",fe:"Factur-X"}},
+{id:'graneet',n:'Graneet',fam:'s',cible:'PME du BTP',prix:'Sur devis',noto:'Faible chez les artisans',win:'Taillé pour solos',why:'Graneet est un ERP pour PME. Taloche est fait pour l’artisan seul.',force:'ERP de pilotage de la rentabilité, connexion Batiprix.',faib:'Surdimensionné pour un artisan seul, pas d’appli mobile native.',say:'« Vous n’avez pas besoin d’un ERP, vous avez besoin de chantiers. »',codes:'u u u y u y y n u y u u n y n u u n',notes:{mobile:"Pas d’appli native, navigateur mobile seulement",acompte:"Situations, retenues de garantie, autoliquidation"}},
+{id:'vertuoza',n:'Vertuoza',fam:'s',cible:'TPE et PME',prix:'Sur devis',noto:'Faible',win:'Sans démo, immédiat',why:'Pas besoin de démo de deux heures : Taloche s’ouvre et marche.',force:'Tout-en-un : devis, planning, suivi de chantier.',faib:'Démo obligatoire, budget élevé.',say:'« On vous l’active pendant l’appel. »',codes:'y y y y u y y y u y u y n u n u u n',notes:{voix:"Devis dictés grâce à l’IA",fe:"Via Peppol",biblio:"Intégration Batiprix"}},
+{id:'progbat',n:'ProGBat',fam:'s',cible:'Artisans et TPE',prix:'Non communiqué',noto:'Faible',win:'Devis IA, chantiers',why:'Taloche ajoute l’IA et les chantiers.',force:'Support illimité.',faib:'Peu visible en ligne.',say:'« Le support, on l’a aussi, avec une CSM dédiée. »',codes:'u u o y u u y y n o u u n p n u u n',notes:{sign:"Offres Essential et Premium",plan:"Offres Essential et Premium",eng:"Engagement 1, 6 ou 12 mois",off:"Pas de mode hors-ligne"}},
+{id:'abby',n:'Abby',fam:'g',cible:'Auto-entrepreneurs (offre artisan)',prix:'Gratuit · 9 €',noto:'Forte chez les AE',win:'Fait pour chantier',why:'Abby est fait pour tous les indépendants. Taloche est fait pour le bâtiment, et apporte des chantiers.',force:'Gratuit, plateforme agréée, Urssaf intégrée, signature et paiement en ligne, appli sans connexion.',faib:'Pas un outil BTP : pas de bibliothèque d’ouvrages ni de suivi de chantier.',say:'« Abby fait vos factures. Taloche fait vos factures et vous trouve des chantiers. »',codes:'u u o y o y u y y n n o y y n n y n',notes:{sign:'Dès l’offre Pro (2/mois), illimitée en Business',pay:'Dès l’offre Start',rel:'Dès l’offre Pro',fe:'Plateforme agréée',off:'Appli sans connexion obligatoire'}},
+{id:'indy',n:'Indy',fam:'g',cible:'Indépendants et AE',prix:'Gratuit · 9 € (12 € Premium)',noto:'Forte',win:'Métier BTP natif',why:'Indy fait de la compta. Taloche fait des devis de chantier et apporte des clients.',force:'Gratuit, comptabilité intégrée.',faib:'Rien de spécifique au bâtiment.',say:'« Votre compta est réglée. Et vos chantiers ? »',codes:'u u o y o u n y u n n o y y n n u n',notes:{sign:"Dès l’offre Plus (9 €)",pay:"Paiement par lien dès l’offre Plus",rel:"Dès l’offre Plus",fe:"Plateforme agréée"}},
+{id:'qonto',n:'Qonto',fam:'g',cible:'TPE avec compte pro Qonto',prix:'Inclus au compte pro (~9 €)',noto:'Forte',win:'Devis BTP intelligents',why:'Qonto est une banque. Taloche est un logiciel de devis bâtiment, avec des chantiers.',force:'Banque et facturation au même endroit, plateforme agréée.',faib:'Facturation basique, rien pour le chantier.',say:'« Gardez Qonto pour la banque, prenez Taloche pour les devis et les chantiers. »',codes:'y u o y y y n y u n n y y y n n u n',notes:{ia:"Devis et factures assistés par IA",sign:"En option",fe:"Plateforme agréée",free:"Avec ou sans compte pro"}},
+{id:'shine',n:'Shine',fam:'g',cible:'Indépendants avec compte pro Shine',prix:'Inclus au compte pro',noto:'Moyenne',win:'Spécialiste du bâtiment',why:'Shine facture, Taloche est un spécialiste du bâtiment.',force:'Simple, intégré à la banque.',faib:'Facturation basique.',say:'« Votre banque n’est pas votre logiciel de chantier. »',codes:'u u u y o o n y u n n o y y n n u n',notes:{pay:"Liens de paiement dans les offres payantes",acompte:"Offre Smart",rel:"Offre Plus",fe:"Plateforme agréée gratuite"}},
+{id:'tiime',n:'Tiime',fam:'g',cible:'Indépendants et TPE',prix:'Gratuit · 24,99 € (Business)',noto:'Moyenne',win:'BTP, IA, chantiers',why:'Tiime est généraliste. Taloche parle bâtiment, fait les devis par IA et apporte des chantiers.',force:'Compte pro et signature inclus en Business.',faib:'Rien pour le chantier.',say:'« 24,99 € pour un outil généraliste, ou 19,90 € pour un outil BTP. »',codes:'u u o y y y n y u n n y y y n n n n',notes:{sign:"Offre Business, via Yousign",pay:"Via Stripe ou GoCardless",fe:"Plateforme agréée",urssaf:"Pas de déclaration Urssaf intégrée"}},
+{id:'henrri',n:'Henrri',fam:'g',cible:'TPE et AE',prix:'Gratuit · Expert 15–17 €',noto:'Moyenne',win:'Apporte des chantiers',why:'Henrri est gratuit mais ne vous apporte aucun client. Taloche, si.',force:'100 % gratuit.',faib:'Fonctions de base uniquement.',say:'« Gratuit, c’est bien. Rentable, c’est mieux. »',codes:'u u o u y y n u u n n o y u n n n n',notes:{sign:"Offre Expert (15–17 €)",pay:"Frais par transaction",rel:"Manuelles en gratuit, automatiques en payant"}},
+{id:'pennylane',n:'Pennylane',fam:'g',cible:'TPE et PME avec expert-comptable',prix:'14 € / utilisateur',noto:'Forte via les cabinets',win:'Zéro jargon comptable',why:'Pennylane est fait pour la compta. Taloche est fait pour le devis et le chantier.',force:'Comptabilité partagée avec le cabinet, plateforme agréée.',faib:'Pensé pour la compta, pas pour le devis BTP.',say:'« Votre comptable a Pennylane. Vous, il vous faut des chantiers. »',codes:'u u o y y y n y u n n o n y n n n n',notes:{sign:"Plan Essentiel",rel:"Plan Essentiel",fe:"Plateforme agréée"}},
+{id:'axonaut',n:'Axonaut',fam:'g',cible:'TPE et PME',prix:'34,99 €',noto:'Moyenne',win:'Moitié prix, métier',why:'Deux fois moins cher, et pensé pour le bâtiment.',force:'CRM, facturation et gestion réunis, plateforme agréée.',faib:'Cher pour un artisan, pas de métier BTP.',say:'« Un CRM complet, ou des chantiers ? »',codes:'u u o y y y n y u n p y n u n n n n',notes:{sign:"1 € par signature",ent:"Via factures récurrentes",fe:"Plateforme agréée"}},
+{id:'sellsy',n:'Sellsy',fam:'g',cible:'PME B2B',prix:'39 à 49 € / utilisateur, engagé 12 mois',noto:'Moyenne',win:'Simple, artisan, IA',why:'Sellsy est fait pour les équipes commerciales B2B. Taloche est fait pour l’artisan.',force:'CRM commercial avancé, plateforme agréée.',faib:'Prix par utilisateur, pensé pour le B2B.',say:'« Pas besoin d’un CRM de PME pour faire vos devis. »',codes:'p u y y y y n y u n n y n n n n n n',notes:{ia:"IA pour emails et résumés, pas de devis IA mis en avant",sign:"50 signatures/an incluses en Standard",eng:"Engagement 12 mois",fe:"Plateforme agréée"}},
+{id:'evoliz',n:'Evoliz',fam:'g',cible:'TPE',prix:'29 € (Essentielle) · 49 € (Avancée)',noto:'Faible',win:'Devis BTP par IA',why:'Taloche fait des devis bâtiment par IA, pour moins cher.',force:'Gestion complète, plusieurs paliers.',faib:'Pas de métier BTP.',say:'« Le même prix, mais un outil qui parle chantier. »',codes:'u u y y y y n y u n n o n u n n n n',notes:{rel:"Automatiques en offre Avancée (49 €)",fe:"Plateforme agréée via Visma",acompte:"Acomptes, situations, retenues de garantie"}},
+{id:'freebe',n:'Freebe',fam:'g',cible:'Freelances',prix:'15 € (12,50 € en annuel)',noto:'Faible chez les artisans',win:'Fait pour artisans',why:'Freebe est fait pour les freelances qui facturent au temps. Taloche est fait pour l’artisan.',force:'Suivi du temps, rentabilité par mission.',faib:'Pensé pour les freelances, plus d’appli mobile depuis 2023.',say:'« Vous n’êtes pas freelance, vous êtes artisan. »',codes:'u u p y y y n n n n n y n y n n y n',notes:{sign:"Validation en ligne, pas une vraie e-signature selon certains comparatifs",mobile:"Plus d’appli mobile depuis 2023",pay:"Via Stripe, sans commission"}}];
+const tc=T.codes.split(' ');C.forEach(c=>c.c=c.codes.split(' '));
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const $=id=>document.getElementById(id);
+let cur=null,onlyDiff=false,pickOpen=false;
+const st=(k,t)=>`<span class="st ${k}">${t&&k==='u'?'À confirmer':L[k]}</span>`;
+const tp=k=>k==='u'?'à confirmer côté produit':phr[k].toLowerCase();
+function pick(){const g=f=>C.filter(c=>c.fam===f).map(c=>`<button class="chip" data-id="${c.id}" aria-pressed="${cur&&cur.id===c.id}">${esc(c.n)} <small>${esc(c.win)}</small></button>`).join('');
+$('pick').innerHTML=`<details class="all" ${pickOpen?'open':''}><summary>Voir les 26 concurrents</summary><div class="fam"><h2>Spécialistes du bâtiment · 15</h2><div class="chips">${g('s')}</div></div><div class="fam"><h2>Généralistes · 11</h2><div class="chips">${g('g')}</div></div></details>`;$('pick').querySelector('details').addEventListener('toggle',e=>{pickOpen=e.target.open})}
+function fiche(c){$('fiche').innerHTML=`<div class="wrap"><div class="fhead"><div><h2>Taloche vs ${esc(c.n)}</h2><div class="tags"><span class="tag">${c.fam==='s'?'Spécialiste bâtiment':'Généraliste'}</span></div></div>
+<div class="facts"><div>Cible<b>${esc(c.cible)}</b></div><div>Prix HT/mois<b>${esc(c.prix)}</b></div><div>Notoriété chez les pros<b>${esc(c.noto)}</b></div></div></div>
+<div class="win"><div><div class="k">Avantage Taloche</div><h3>${esc(c.win)}</h3></div><p>${esc(c.why)}</p></div>
+<div class="trio"><div class="box f"><div class="k">Leur force</div><p>${esc(c.force)}</p></div><div class="box w"><div class="k">Leur faiblesse</div><p>${esc(c.faib)}</p></div><div class="box s"><div class="k">La phrase à dire</div><p>${esc(c.say)}</p></div></div></div>`}
+function feat(c){let plus=0,minus=0;const rows=F.map((f,i)=>{const a=c.c[i],b=tc[i];const tY=b==='y',cY=a==='y'||a==='o';let cls='',v='';
+if(tY&&(a==='n'||a==='o')){cls='plus';v=a==='o'?'Inclus chez Taloche, payant chez eux':'Taloche l’a, eux non';plus++}else if(cY&&(b==='n'||b==='s'||b==='v')){cls='minus';v=b==='v'?'Ils l’ont, Taloche en V2':b==='s'?'Ils l’ont, Taloche bientôt':'Ils l’ont, pas Taloche';minus++}
+if(onlyDiff&&!cls)return'';
+return`<tr class="${cls}"><td class="fn">${esc(f[1])}${v?`<small class="verdict">${v}</small>`:''}</td><td>${st(a)}</td><td>${st(b,1)}</td><td class="note">${esc([c.notes[f[0]]&&(c.n+' : '+c.notes[f[0]]),T.notes[f[0]]&&('Taloche : '+T.notes[f[0]])].filter(Boolean).join(' · '))}</td></tr>`}).join('');
+$('feat').innerHTML=`<div class="wrap"><h2>Fonction par fonction</h2><p class="sub">Tout ce que ${esc(c.n)} fait, ou ne fait pas, face à Taloche.</p>
+<div class="bar"><button id="all" aria-pressed="${!onlyDiff}">Tout voir</button><button id="dif" aria-pressed="${onlyDiff}">Seulement les écarts</button><span class="score"><b>${plus}</b> point${plus>1?'s':''} pour Taloche · ${minus} pour ${esc(c.n)}</span></div>
+<table class="stack"><thead><tr><th>Fonctionnalité</th><th>${esc(c.n)}</th><th>Taloche</th><th>Précision</th></tr></thead><tbody>${rows||'<tr><td colspan="4">Aucun écart vérifié sur les fonctions listées.</td></tr>'}</tbody></table>
+<div class="legend">${Object.keys(L).map(k=>st(k)).join('')}</div></div>`}
+function open(c,scroll){cur=c;pick();fiche(c);feat(c);try{localStorage.setItem('radar-last',c.id)}catch(e){}if(location.hash!=='#'+c.id)history.replaceState(null,'','#'+c.id);if(scroll)$('fiche').scrollIntoView({behavior:'smooth',block:'start'})}
+function findC(q){const n=norm(q);let best=null;for(const c of C){const k=norm(c.n.split(' (')[0]);const id=c.id;if(n.includes(k)||n.split(/\W+/).includes(id)||(id==='sage'&&n.includes('batigest'))||(id==='ebp'&&n.includes('ebp'))||(id==='boby'&&n.includes('cegid')))best=c}if(!best&&n.length>=3)best=C.find(c=>norm(c.n).startsWith(n.trim()))||null;return best}
+function findF(q){const n=' '+norm(q).replace(/[^a-z0-9€\- ]/g,' ')+' ';return F.findIndex(f=>f[2].split('|').some(w=>{w=norm(w);return w.length<=3?n.includes(' '+w+' '):n.includes(w)}))}
+const phr={y:'Oui',n:'Non',o:'Oui, mais en option ou payant',v:'Oui en V2',s:'Pas encore, c’est prévu',p:'En partie',u:'Info non vérifiée publiquement'};
+function ask(q){const a=$('ans');q=q.trim();if(!q){a.classList.remove('on');return}
+const c=findC(q),fi=findF(q.replace(c?new RegExp(c.n.split(' (')[0],'i'):/$^/,''));let h='';
+if(c&&fi>-1){const f=F[fi],v=c.c[fi],t=tc[fi],nc=c.notes[f[0]],nt=T.notes[f[0]];
+h=`<div class="q">${esc(c.n)} · ${esc(f[1])}</div><div class="a">${phr[v]}${v==='y'||v==='o'?`, ${esc(c.n)} ${esc(f[3])}.`:v==='n'?`, ${esc(c.n)} ne le fait pas.`:'.'} Taloche : ${tp(t)}.</div><div class="n">${esc([nc&&(c.n+' : '+nc),nt&&('Taloche : '+nt)].filter(Boolean).join(' · ')||'À retenir : '+c.win+'.')}</div>`;open(c,false)}
+else if(c){h=`<div class="q">${esc(c.n)}</div><div class="a">Avantage Taloche : ${esc(c.win)}.</div><div class="n">${esc(c.say)}</div>`;open(c,false)}
+else if(fi>-1){const f=F[fi],yes=C.filter(x=>x.c[fi]==='y'||x.c[fi]==='o');
+h=`<div class="q">Qui ${esc(f[3])} ?</div><div class="a">Taloche : ${tp(tc[fi])}. ${yes.length} concurrent${yes.length>1?'s':''} sur 26 confirmé${yes.length>1?'s':''}.</div><div class="list">${yes.map(x=>`<button class="st ${x.c[fi]}" data-id="${x.id}">${esc(x.n)}${x.c[fi]==='o'?' (option)':''}</button>`).join('')||'<span class="n">Aucun confirmé publiquement.</span>'}</div>`}
+else h=`<div class="q">${esc(q)}</div><div class="a">Pas trouvé. Essaie un nom (Obat, Abby…) ou un mot-clé : signature, hors-ligne, gratuit, IA, chantiers.</div>`;
+a.innerHTML=h;a.classList.add('on')}
+const S=['Obat fait la signature ?','Costructor est gratuit ?','Qui fait le hors-ligne ?','Abby apporte des chantiers ?','Qui a une bibliothèque de prix ?'];
+$('sugg').innerHTML=S.map(s=>`<button type="button">${esc(s)}</button>`).join('');
+$('sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('q').value=b.textContent;ask(b.textContent)}});
+$('askf').addEventListener('submit',e=>{e.preventDefault();ask($('q').value)});
+let tm;$('q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>ask(e.target.value),250)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){const c=C.find(x=>x.id===b.dataset.id);if(c){pickOpen=false;open(c,true)}}
+if(e.target.id==='dif'||e.target.id==='all'){onlyDiff=e.target.id==='dif';feat(cur)}});
+function fromHash(){const id=location.hash.slice(1);let c=C.find(x=>x.id===id);if(!c){try{c=C.find(x=>x.id===localStorage.getItem('radar-last'))}catch(e){}}open(c||C[0],false)}
+addEventListener('hashchange',fromHash);fromHash();
+}
+</script>
+</body>
+</html>

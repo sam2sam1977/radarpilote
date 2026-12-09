@@ -1,0 +1,9 @@
+{
+  "name": "radar-concurrents-taloche",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Radar concurrents Taloche, accès protégé",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
