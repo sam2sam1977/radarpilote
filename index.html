@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Radar concurrents Taloche</title>
-<meta name="claude:search" content="Outil interne pour commerciaux qui compare le logiciel de devis Taloche à 26 logiciels de devis et facturation concurrents. On tape le nom d'un concurrent ou une question comme « Obat fait la signature ? » et la fiche s'affiche avec l'avantage Taloche, les forces, faiblesses et le détail des fonctionnalités. Fiches vertes et blanches, recherche en direct, battle card.">
+<meta name="claude:search" content="Outil interne pour commerciaux qui compare le logiciel de devis Taloche à 27 logiciels de devis et facturation concurrents. On tape le nom d'un concurrent ou une question comme « Obat fait la signature ? » et la fiche s'affiche avec l'avantage Taloche, les forces, faiblesses et le détail des fonctionnalités. Fiches vertes et blanches, recherche en direct, battle card.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
 <style>
 /* VOICE: battle card de vendeur, direct, tutoiement, punchy
@@ -53,7 +53,7 @@ button{font:inherit;cursor:pointer}
 </style>
 <header class="band hero">
 <div class="wrap">
-<div class="top"><div class="logo">Taloche <span>· radar concurrents</span></div><div class="meta">26 logiciels · mis à jour déc. 2026</div></div>
+<div class="top"><div class="logo">Taloche <span>· radar concurrents</span></div><div class="meta">27 logiciels · mis à jour déc. 2026</div></div>
 <h1>Ton client a déjà un logiciel ? Tape son nom.</h1>
 <p class="lead">Ou pose ta question telle quelle : la réponse tombe en direct, avec l’argument à lui servir.</p>
 <form class="ask" id="askf" role="search">
@@ -194,6 +194,7 @@ const C=[
 {id:'axonaut',n:'Axonaut',fam:'g',cible:'TPE et PME',prix:'34,99 €',noto:'Moyenne',win:'Moitié prix, métier',why:'Deux fois moins cher, et pensé pour le bâtiment.',force:'CRM, facturation et gestion réunis, plateforme agréée.',faib:'Cher pour un artisan, pas de métier BTP.',say:'« Un CRM complet, ou des chantiers ? »',codes:'u u o y y y n y u n p y n u n n n n',notes:{sign:"1 € par signature",ent:"Via factures récurrentes",fe:"Plateforme agréée"}},
 {id:'sellsy',n:'Sellsy',fam:'g',cible:'PME B2B',prix:'39 à 49 € / utilisateur, engagé 12 mois',noto:'Moyenne',win:'Simple, artisan, IA',why:'Sellsy est fait pour les équipes commerciales B2B. Taloche est fait pour l’artisan.',force:'CRM commercial avancé, plateforme agréée.',faib:'Prix par utilisateur, pensé pour le B2B.',say:'« Pas besoin d’un CRM de PME pour faire vos devis. »',codes:'p u y y y y n y u n n y n n n n n n',notes:{ia:"IA pour emails et résumés, pas de devis IA mis en avant",sign:"50 signatures/an incluses en Standard",eng:"Engagement 12 mois",fe:"Plateforme agréée"}},
 {id:'evoliz',n:'Evoliz',fam:'g',cible:'TPE',prix:'29 € (Essentielle) · 49 € (Avancée)',noto:'Faible',win:'Devis BTP par IA',why:'Taloche fait des devis bâtiment par IA, pour moins cher.',force:'Gestion complète, plusieurs paliers.',faib:'Pas de métier BTP.',say:'« Le même prix, mais un outil qui parle chantier. »',codes:'u u y y y y n y u n n o n u n n n n',notes:{rel:"Automatiques en offre Avancée (49 €)",fe:"Plateforme agréée via Visma",acompte:"Acomptes, situations, retenues de garantie"}},
+{id:'facturenet',n:'Facture.net',fam:'g',cible:'Indépendants, TPE et PME · groupe Codeur.com',prix:'Gratuit · Facture+ 9,08 € (annuel)',noto:'Moyenne (50 000+ utilisateurs revendiqués)',win:'Métier et chantiers',why:'Facture.net est gratuit mais généraliste. Taloche parle bâtiment et apporte des chantiers.',force:'Gratuit et illimité, plateforme agréée via Super PDP, paiement en ligne, relances, CRM, prise de rendez-vous et mini-site inclus.',faib:'Aucune fonction BTP : ni situations, ni bibliothèque d’ouvrages, ni suivi de chantier.',say:'« Gratuit pour facturer, d’accord. Mais qui vous amène les clients ? »',codes:'u u u y y u n u u n n y y y n y u n',notes:{fe:"Via Super PDP, la même plateforme que Taloche",site:"Mini-site avec prise de RDV et formulaire de devis, sans code",pay:"Lien de paiement sur la facture"}},
 {id:'freebe',n:'Freebe',fam:'g',cible:'Freelances',prix:'15 € (12,50 € en annuel)',noto:'Faible chez les artisans',win:'Fait pour artisans',why:'Freebe est fait pour les freelances qui facturent au temps. Taloche est fait pour l’artisan.',force:'Suivi du temps, rentabilité par mission.',faib:'Pensé pour les freelances, plus d’appli mobile depuis 2023.',say:'« Vous n’êtes pas freelance, vous êtes artisan. »',codes:'u u p y y y n n n n n y n y n n y n',notes:{sign:"Validation en ligne, pas une vraie e-signature selon certains comparatifs",mobile:"Plus d’appli mobile depuis 2023",pay:"Via Stripe, sans commission"}}];
 const tc=T.codes.split(' ');C.forEach(c=>c.c=c.codes.split(' '));
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -203,7 +204,7 @@ let cur=null,onlyDiff=false,pickOpen=false;
 const st=(k,t)=>`<span class="st ${k}">${t&&k==='u'?'À confirmer':L[k]}</span>`;
 const tp=k=>k==='u'?'à confirmer côté produit':phr[k].toLowerCase();
 function pick(){const g=f=>C.filter(c=>c.fam===f).map(c=>`<button class="chip" data-id="${c.id}" aria-pressed="${cur&&cur.id===c.id}">${esc(c.n)} <small>${esc(c.win)}</small></button>`).join('');
-$('pick').innerHTML=`<details class="all" ${pickOpen?'open':''}><summary>Voir les 26 concurrents</summary><div class="fam"><h2>Spécialistes du bâtiment · 15</h2><div class="chips">${g('s')}</div></div><div class="fam"><h2>Généralistes · 11</h2><div class="chips">${g('g')}</div></div></details>`;$('pick').querySelector('details').addEventListener('toggle',e=>{pickOpen=e.target.open})}
+$('pick').innerHTML=`<details class="all" ${pickOpen?'open':''}><summary>Voir les 27 concurrents</summary><div class="fam"><h2>Spécialistes du bâtiment · 15</h2><div class="chips">${g('s')}</div></div><div class="fam"><h2>Généralistes · 12</h2><div class="chips">${g('g')}</div></div></details>`;$('pick').querySelector('details').addEventListener('toggle',e=>{pickOpen=e.target.open})}
 function fiche(c){$('fiche').innerHTML=`<div class="wrap"><div class="fhead"><div><h2>Taloche vs ${esc(c.n)}</h2><div class="tags"><span class="tag">${c.fam==='s'?'Spécialiste bâtiment':'Généraliste'}</span></div></div>
 <div class="facts"><div>Cible<b>${esc(c.cible)}</b></div><div>Prix HT/mois<b>${esc(c.prix)}</b></div><div>Notoriété chez les pros<b>${esc(c.noto)}</b></div></div></div>
 <div class="win"><div><div class="k">Avantage Taloche</div><h3>${esc(c.win)}</h3></div><p>${esc(c.why)}</p></div>
